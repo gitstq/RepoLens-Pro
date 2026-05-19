@@ -23,7 +23,7 @@ from .ui import (
     render_section_header,
     style,
 )
-from .utils import format_number, format_percentage, safe_divide
+from .utils import format_number, format_percentage, safe_divide, truncate_string
 
 
 @dataclass

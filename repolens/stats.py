@@ -339,14 +339,15 @@ class CodeStatsAnalyzer:
         # 详细数据
         rows = []
         for t in trends:
-            rows.append([
-                t.period,
-                str(t.commits),
-                f"+{format_number(t.insertions)}",
-                f"-{format_number(t.deletions)}",
-                f"{format_number(t.net_lines):>+}",
-                str(t.files_changed),
-            ])
+                net_str = f"+{format_number(t.net_lines)}" if t.net_lines >= 0 else f"-{format_number(abs(t.net_lines))}"
+                rows.append([
+                    t.period,
+                    str(t.commits),
+                    f"+{format_number(t.insertions)}",
+                    f"-{format_number(t.deletions)}",
+                    net_str,
+                    str(t.files_changed),
+                ])
 
         from .ui import render_table
         result.append(
